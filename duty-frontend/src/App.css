@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #eef2f7, #d9e2ec);
+}
+
+/* center screen */
+.container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* card */
+.card {
+  width: 420px;
+  background: white;
+  border-radius: 22px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+/* title */
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+/* date */
+.date {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+/* shift with directorate */
+.shift {
+  font-weight: 600;
+  background: #f2f4f8;
+  padding: 8px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+
+/* officers layout */
+.officers {
+  display: flex;
+  justify-content: space-around;
+}
+
+/* each officer */
+.officer {
+  text-align: center;
+}
+
+/* image circle */
+.officer img {
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  margin-bottom: 8px;
+}
+
+/* SAME FONT SIZE */
+.officer p {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.no-duty {
+  text-align: center;
+  margin-top: 50px;
+}

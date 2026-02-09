@@ -1,0 +1,121 @@
+CREATE DATABASE mydb;
+USE mydb;
+CREATE TABLE duty_schedule (
+  duty_no INT AUTO_INCREMENT PRIMARY KEY,
+  duty_point VARCHAR(50) NOT NULL,
+  duty_date DATE NOT NULL,
+  duty_shift VARCHAR(50) NOT NULL,
+  pers_no INT NOT NULL,
+  duty_day VARCHAR(30) NOT NULL,
+  standby_officer VARCHAR(150)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+SHOW TABLES;
+DESCRIBE duty_schedule;
+INSERT INTO duty_schedule
+(duty_point, duty_date, duty_shift, pers_no, duty_day, standby_officer)
+VALUES
+('Main Gate', '2026-02-06', 'Morning', 1001, 'Thursday', 'Officer Sharma');
+
+
+SELECT * FROM duty_schedule;
+
+
+CREATE TABLE officers (
+    pers_no INT PRIMARY KEY,
+    officer_name VARCHAR(100) NOT NULL,
+    department VARCHAR(50),
+    phone_no VARCHAR(15),
+    email VARCHAR(100),
+    status VARCHAR(10) DEFAULT 'Active'
+);
+
+
+INSERT INTO officers 
+(pers_no, officer_name, department, phone_no, email, status)
+VALUES
+(102, 'Rohit Verma', 'Operations', '9123456780', 'rohit.verma@gov.in', 'Active'),
+(103, 'Neha Singh', 'Administration', '9988776655', 'neha.singh@gov.in', 'Active'),
+(104, 'Suresh Kumar', 'Security', '9012345678', 'suresh.kumar@gov.in', 'Inactive');
+
+SELECT * FROM officers;
+DELETE FROM duty_schedule;
+SET SQL_SAFE_UPDATES = 0;
+DELETE FROM officers;
+SET SQL_SAFE_UPDATES = 1;
+
+
+SELECT 
+  d.duty_no,
+  d.duty_date,
+  d.duty_day,
+  d.duty_point,
+  d.duty_shift,
+  o.pers_no,
+  o.officer_name
+FROM duty_schedule d
+JOIN officers o
+ON d.pers_no = o.pers_no
+ORDER BY d.duty_no;
+
+SET SQL_SAFE_UPDATES = 0;
+
+TRUNCATE TABLE duty_schedule;
+TRUNCATE TABLE officers;
+
+
+INSERT INTO officers
+(pers_no, officer_name, directorate, phone_no, email, status)
+VALUES
+(4001, 'Amit Sharma',  'DOE',  '9000000001', 'amit.sharma@gov.in', 'Active'),
+(4002, 'Rahul Verma',  'DOC',  '9000000002', 'rahul.verma@gov.in', 'Active'),
+(4003, 'Neha Singh',   'DOMR', '9000000003', 'neha.singh@gov.in', 'Active'),
+(4004, 'Suresh Kumar', 'DOE',  '9000000004', 'suresh.kumar@gov.in', 'Active'),
+(4005, 'Pooja Nair',   'DOC',  '9000000005', 'pooja.nair@gov.in', 'Active'),
+(4006, 'Rohit Yadav',  'DOMR', '9000000006', 'rohit.yadav@gov.in', 'Active'),
+(4007, 'Anjali Mehta', 'DOE',  '9000000007', 'anjali.mehta@gov.in', 'Active'),
+(4008, 'Vikas Patel',  'DOC',  '9000000008', 'vikas.patel@gov.in', 'Active'),
+(4009, 'Manish Gupta', 'DOMR', '9000000009', 'manish.gupta@gov.in', 'Active'),
+(4010, 'Kavita Rao',   'DOE',  '9000000010', 'kavita.rao@gov.in', 'Active');
+
+
+
+INSERT INTO duty_schedule
+(duty_point, duty_date, duty_shift, pers_no, duty_day, standby_officer)
+VALUES
+
+('DRDL Gate', '2026-02-09', 'Morning', 4001, 'Monday', 'Rahul Verma'),
+('DRDL Gate', '2026-02-09', 'Night',   4003, 'Monday', 'Suresh Kumar'),
+('PJ10 Gate', '2026-02-09', 'Morning', 4002, 'Monday', 'Neha Singh'),
+
+('DRDL Gate', '2026-02-10', 'Morning', 4005, 'Tuesday', 'Rohit Yadav'),
+('DRDL Gate', '2026-02-10', 'Night',   4007, 'Tuesday', 'Vikas Patel'),
+('PJ10 Gate', '2026-02-10', 'Morning', 4004, 'Tuesday', 'Pooja Nair'),
+
+('DRDL Gate', '2026-02-11', 'Morning', 4009, 'Wednesday', 'Kavita Rao'),
+('DRDL Gate', '2026-02-11', 'Night',   4002, 'Wednesday', 'Neha Singh'),
+('PJ10 Gate', '2026-02-11', 'Morning', 4006, 'Wednesday', 'Anjali Mehta'),
+
+('DRDL Gate', '2026-02-12', 'Morning', 4004, 'Thursday', 'Pooja Nair'),
+('DRDL Gate', '2026-02-12', 'Night',   4006, 'Thursday', 'Anjali Mehta'),
+('PJ10 Gate', '2026-02-12', 'Morning', 4008, 'Thursday', 'Manish Gupta'),
+
+('DRDL Gate', '2026-02-13', 'Morning', 4008, 'Friday', 'Manish Gupta'),
+('DRDL Gate', '2026-02-13', 'Night',   4010, 'Friday', 'Amit Sharma'),
+('PJ10 Gate', '2026-02-13', 'Morning', 4010, 'Friday', 'Amit Sharma');
+
+
+SELECT duty_point, duty_shift, COUNT(*) 
+FROM duty_schedule
+GROUP BY duty_point, duty_shift;
+
+
+ALTER TABLE officers
+CHANGE COLUMN department directorate VARCHAR(50);
+
+
+
+
+
+
+
+
